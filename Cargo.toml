@@ -15,3 +15,6 @@ log = "0.4.25"
 serde = { version = "1.0.217", features = ["derive"] }
 serde_yaml = "0.9.34"
 walkdir = "2.5.0"
+
+[build-dependencies]
+build-version = { git = "https://github.com/tatari-tv/build-version-rs", tag = "v0.1.0", version = "0.1.0" }

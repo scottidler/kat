@@ -143,7 +143,7 @@ impl Kat {
     pub fn configs_to_command(configs: &Configs) -> Command {
         let mut command = Command::new("kat")
             .about("Concatenate files with metadata")
-            .version(env!("GIT_DESCRIBE"))
+            .version(env!("BUILD_VERSION"))
             .arg(
                 Arg::new("show-patterns")
                     .short('P')
