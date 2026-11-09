@@ -1,11 +1,16 @@
 //! `kat --version` reports the anchored build version computed by `build.rs`.
 
+use std::fs;
 use std::process::Command;
 
 #[test]
 fn version_flag_prints_build_version() {
+    // kat refuses to start without `$XDG_CONFIG_HOME/kat`, so give it an empty one.
+    let xdg = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("xdg");
+    fs::create_dir_all(xdg.join("kat")).expect("create config dir");
     let out = Command::new(env!("CARGO_BIN_EXE_kat"))
         .arg("--version")
+        .env("XDG_CONFIG_HOME", &xdg)
         .output()
         .expect("run kat --version");
     assert!(out.status.success());
